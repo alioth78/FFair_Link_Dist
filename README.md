@@ -34,6 +34,10 @@ C:\FFair_Link\
 
 Avoid running the application directly from inside the ZIP file.
 
+## Documentation
+
+The extracted package includes a `Docs` folder with the program user manuals and usage examples.
+
 ## Requirements
 
 - Windows 10 or Windows 11.
