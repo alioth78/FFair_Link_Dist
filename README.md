@@ -1,6 +1,6 @@
 # FFair_Link
 
-FFair_Link is a portable Windows application for connecting supported hardware panels and Arduino/Teensy sketches with Microsoft Flight Simulator through FSUIPC.
+FFair_Link is a portable Windows application for connecting Arduino/Teensy sketches with Microsoft Flight Simulator through FSUIPC.
 
 This repository contains release packages only. The application source code is not included here.
 
