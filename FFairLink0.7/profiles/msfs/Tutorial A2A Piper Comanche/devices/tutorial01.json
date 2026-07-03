@@ -1,0 +1,110 @@
+{
+  "deviceId": "TUTORIAL01",
+  "version": "1.0",
+  "portName": "COM15",
+  "handshake": "FFAIRLINK:TUTORIAL01",
+  "pollRateHz": 50,
+  "serialOpenSettleMs": 800,
+  "handshakeTimeoutMs": 2000,
+  "handshakeResetSettleMs": 800,
+  "variables": [
+    {
+      "id": "rpm",
+      "key": "rpm",
+      "direction": "simToDevice",
+      "itemType": "lvar",
+      "name": "L:Eng1_RPMGauge",
+      "expression": "Round([value], 0)",
+      "payload": "RPM={value}",
+      "minChange": 1,
+      "minIntervalMs": 20,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "flapIndicator",
+      "key": "flapIndicator",
+      "direction": "simToDevice",
+      "itemType": "lvar",
+      "name": "L:FlapsNeedle",
+      "expression": "Min(Max(Round([value] /30, 3), 0), 1)",
+      "payload": "FLAP={value}",
+      "minChange": 0.005,
+      "minIntervalMs": 20,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "flapCommandPosition",
+      "key": "flapCommandPosition",
+      "direction": "simToDevice",
+      "itemType": "lvar",
+      "name": "L:LandFlapsPos",
+      "expression": "Round([value], 0)",
+      "minChange": 1,
+      "minIntervalMs": 250,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "masterBusVoltage",
+      "key": "masterBusVoltage",
+      "direction": "simToDevice",
+      "itemType": "lvar",
+      "name": "L:FSXBusVoltage",
+      "expression": "if([value] \u003E 7, 1, 0)",
+      "payload": "BUS={value}",
+      "minChange": 1,
+      "minIntervalMs": 250,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "stallWarning",
+      "key": "stallWarning",
+      "direction": "simToDevice",
+      "itemType": "lvar",
+      "name": "L:LightStallWarning",
+      "expression": "if([value] != 0, 1, 0)",
+      "payload": "STALL={value}",
+      "minChange": 1,
+      "minIntervalMs": 100,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "rxThrottle",
+      "key": "rxThrottle",
+      "direction": "deviceToSim",
+      "itemType": "setControl",
+      "inputKey": "T",
+      "address": "65697",
+      "expression": "Round(Min(Max([value], 0), 100) * 163.84, 0)"
+    },
+    {
+      "id": "rxParkingBrake",
+      "key": "rxParkingBrake",
+      "direction": "deviceToSim",
+      "itemType": "setOffset",
+      "inputKey": "PB",
+      "address": "0x0BC8",
+      "dataType": "UW",
+      "expression": "if([value] != 0, 32767, 0)"
+    },
+    {
+      "id": "rxFlapsUp",
+      "key": "rxFlapsUp",
+      "direction": "deviceToSim",
+      "itemType": "setLvar",
+      "inputKey": "FU",
+      "name": "L:LandFlapsPos",
+      "expression": "Max([flapCommandPosition] - 1, 0)",
+      "condition": "if([value] != 0, 1, 0)"
+    },
+    {
+      "id": "rxFlapsDown",
+      "key": "rxFlapsDown",
+      "direction": "deviceToSim",
+      "itemType": "setLvar",
+      "inputKey": "FD",
+      "name": "L:LandFlapsPos",
+      "expression": "Min([flapCommandPosition] \u002B 1, 3)",
+      "condition": "if([value] != 0, 1, 0)"
+    }
+  ]
+}

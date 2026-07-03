@@ -1,0 +1,43 @@
+{
+  "deviceId": "MINIMUM01_UDP",
+  "version": "1.0",
+  "transport": "udp",
+  "udpHost": "192.168.1.133",
+  "udpPort": 49000,
+  "pollRateHz": 50,
+  "variables": [
+    {
+      "id": "parkingBrake",
+      "key": "parkingBrake",
+      "direction": "deviceToSim",
+      "itemType": "setDataref",
+      "inputKey": "PB",
+      "name": "sim/cockpit2/controls/parking_brake_ratio",
+      "expression": "[value]"
+    },
+    {
+      "id": "masterBus",
+      "key": "masterBus",
+      "direction": "simToDevice",
+      "itemType": "dataref",
+      "name": "sim/cockpit2/electrical/battery_on",
+      "expression": "[value]",
+      "payload": "BUS={value}",
+      "minChange": 0.1,
+      "minIntervalMs": 250,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "rpm",
+      "key": "rpm",
+      "direction": "simToDevice",
+      "itemType": "dataref",
+      "name": "sim/cockpit2/engine/indicators/engine_speed_rpm",
+      "expression": "Round([value],0)",
+      "payload": "RPM={value}",
+      "minChange": 1,
+      "minIntervalMs": 20,
+      "heartbeatMs": 5000
+    }
+  ]
+}

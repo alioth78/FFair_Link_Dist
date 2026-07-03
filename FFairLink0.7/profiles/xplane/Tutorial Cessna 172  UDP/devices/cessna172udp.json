@@ -1,0 +1,96 @@
+{
+  "deviceId": "CESSNA172UDP",
+  "version": "1.0",
+  "transport": "udp",
+  "udpHost": "192.168.1.134",
+  "udpPort": 49000,
+  "handshake": "FFAIRLINK:CESSNA172UDP",
+  "pollRateHz": 50,
+  "handshakeTimeoutMs": 5000,
+  "variables": [
+    {
+      "id": "flapIndicator",
+      "key": "flapIndicator",
+      "direction": "simToDevice",
+      "itemType": "dataref",
+      "name": "sim/flightmodel2/controls/flap1_deploy_ratio",
+      "expression": "Min(Max(Round([value], 3), 0), 1)",
+      "payload": "FLAP={value}",
+      "minChange": 0.005,
+      "minIntervalMs": 20,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "masterBusVoltage",
+      "key": "masterBusVoltage",
+      "direction": "simToDevice",
+      "itemType": "dataref",
+      "name": "sim/cockpit2/electrical/battery_on",
+      "expression": "if([value] != 0, 1, 0)",
+      "payload": "BUS={value}",
+      "minChange": 1,
+      "minIntervalMs": 250,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "stallWarning",
+      "key": "stallWarning",
+      "direction": "simToDevice",
+      "itemType": "dataref",
+      "name": "sim/cockpit2/annunciators/stall_warning_ratio",
+      "expression": "if([value] != 0, 1, 0)",
+      "payload": "STALL={value}",
+      "minChange": 1,
+      "minIntervalMs": 100,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "rpm",
+      "key": "rpm",
+      "direction": "simToDevice",
+      "itemType": "dataref",
+      "name": "sim/cockpit2/engine/indicators/engine_speed_rpm",
+      "expression": "Round([value], 0)",
+      "payload": "RPM={value}",
+      "minChange": 2,
+      "minIntervalMs": 50,
+      "heartbeatMs": 2000
+    },
+    {
+      "id": "rxThrottle",
+      "key": "rxThrottle",
+      "direction": "deviceToSim",
+      "itemType": "setDataref",
+      "inputKey": "T",
+      "name": "sim/cockpit2/engine/actuators/throttle_ratio_all",
+      "expression": "Min(Max([value], 0), 100) / 100"
+    },
+    {
+      "id": "rxParkingBrake",
+      "key": "rxParkingBrake",
+      "direction": "deviceToSim",
+      "itemType": "setDataref",
+      "inputKey": "PB",
+      "name": "sim/cockpit2/controls/parking_brake_ratio",
+      "expression": "if([value] != 0, 1, 0)"
+    },
+    {
+      "id": "rxFlapsUp",
+      "key": "rxFlapsUp",
+      "direction": "deviceToSim",
+      "itemType": "command",
+      "inputKey": "FU",
+      "name": "sim/flight_controls/flaps_up",
+      "expression": "1"
+    },
+    {
+      "id": "rxFlapsDown",
+      "key": "rxFlapsDown",
+      "direction": "deviceToSim",
+      "itemType": "command",
+      "inputKey": "FD",
+      "name": "sim/flight_controls/flaps_down",
+      "expression": "1"
+    }
+  ]
+}

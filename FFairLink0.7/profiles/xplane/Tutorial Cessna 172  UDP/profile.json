@@ -1,0 +1,7 @@
+{
+  "Id": "Tutorial Cessna 172  UDP",
+  "DisplayName": "Tutorial Cessna 172  UDP",
+  "Simulator": "xplane",
+  "AutoConnectFsuipc": false,
+  "AutoConnectDevices": false
+}
