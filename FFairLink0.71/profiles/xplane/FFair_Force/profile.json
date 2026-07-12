@@ -1,0 +1,7 @@
+{
+  "Id": "FFair_Force",
+  "DisplayName": "FFair_Force",
+  "Simulator": "xplane",
+  "AutoConnectFsuipc": false,
+  "AutoConnectDevices": false
+}

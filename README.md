@@ -8,33 +8,33 @@ The application source code is not included here.
 Current release:
 
 ```text
-FFair_Link v0.7
+FFair_Link rev 0.71
 ```
 
 Download:
 
 ```text
-FFair_Link_v0.7.zip
+FFair_Link_v0.71.zip
 ```
 
 The repository also includes the extracted portable folder:
 
 ```text
-FFairLink0.7
+FFairLink0.71
 ```
 
 ## What FFair_Link Does
 
 FFair_Link connects Arduino/Teensy cockpit hardware with supported flight simulators using configurable profiles and simple serial messages.
 
-Supported simulator backends in v0.7:
+Supported simulator backends in rev 0.71:
 
 - Microsoft Flight Simulator through FSUIPC7.
 - X-Plane 12 through the local X-Plane Web API v3.
 
 ## Installation
 
-1. Download `FFair_Link_v0.7.zip`.
+1. Download `FFair_Link_v0.71.zip`.
 2. Extract the full ZIP contents to a local folder.
 3. Keep the folder structure unchanged.
 4. Run:
@@ -54,7 +54,7 @@ Do not run the application directly from inside the ZIP file.
 ## Requirements
 
 - Windows 10 or Windows 11 x64.
-- Microsoft .NET 8 Desktop Runtime.
+- No separate .NET installation is required; this release is self-contained.
 
 For Microsoft Flight Simulator:
 
@@ -68,7 +68,7 @@ For X-Plane:
 
 ## Included Content
 
-The v0.7 package includes:
+The rev 0.71 package includes:
 
 - Portable FFair_Link application folder.
 - Required DLL files.
@@ -79,12 +79,12 @@ The v0.7 package includes:
 - PDF documentation and examples.
 - User README / setup notes.
 
-Private cockpit profiles and private Comanche/Force sketches are not included.
+The private A2A Piper Comanche 2024 cockpit profile and private Comanche sketches are not included.
 
 ## Folder Structure
 
 ```text
-FFairLink0.7\
+FFairLink0.71\
   FFair_Link.exe
   profiles\
     msfs\
@@ -92,6 +92,16 @@ FFairLink0.7\
   inos\
   docs\
 ```
+
+## Changes in rev 0.71
+
+- Added full FFair_Force configuration from the PC.
+- Added real-time parameter editing and hardware testing.
+- Added FFair_Force profile storage on the PC and EEPROM slot management.
+- Added protected factory reset for individual slots or all profiles.
+- Improved FFair_Force setup layout and usability.
+- Improved serial device connection and monitoring.
+- Includes updated MSFS and X-Plane profiles, examples and PDF manuals.
 
 ## Basic Usage
 
