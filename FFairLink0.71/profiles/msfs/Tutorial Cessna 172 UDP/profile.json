@@ -1,7 +1,0 @@
-{
-  "Id": "Tutorial Cessna 172 UDP",
-  "DisplayName": "Tutorial Cessna 172 UDP",
-  "Simulator": "msfs",
-  "AutoConnectFsuipc": false,
-  "AutoConnectDevices": false
-}

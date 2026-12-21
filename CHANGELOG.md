@@ -1,27 +1,21 @@
-# FFair_Link release history
+# FFair_Link release notes
 
-## v0.8.1 — Beta
+## 0.8.8-beta · Windows x64
 
-- Added FFair_IO setup and Servo/PWM compatibility protection.
-- Improved rotary encoder handling and communication reliability.
-- Added curated MSFS and X-Plane beta profiles.
-- Added matching minimum Serial and Ethernet/UDP examples.
-- Bundled the canonical FFairLink Arduino library 0.9.0 and an Arduino IDE
-  installable ZIP.
-- Cleared machine-specific COM and UDP endpoint values.
-- Disabled automatic connections in distributed profiles.
-- Set the minimum MSFS Cessna 152 profile as the clean-install default.
-- Improved self-contained Windows x64 packaging.
+[Download the installer](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.8-beta/FFair_Link_Setup_0.8.8-beta.exe) · [Installation and profile migration](README.md)
 
-## v0.71
+This beta tests the in-app update from 0.8.7-beta. It requires no firmware changes and adds no simulator or device features over that build.
 
-- Added FFair_Force configuration from the PC.
-- Added real-time parameter editing and hardware testing.
-- Added PC force-profile storage and EEPROM slot management.
-- Added protected factory reset for individual slots or all profiles.
-- Improved FFair_Force setup and serial device monitoring.
+### Installation and updates
 
-## v0.7
+- Install FFair_Link per user with the .NET runtime included, a Start menu entry and an optional desktop shortcut.
+- Use **About > Check for updates** to check GitHub for a compatible version. After confirmation, FFair_Link checks the installer size and SHA-256, runs setup and reopens.
+- If an update is interrupted, run the installer again. User profiles and preferences are stored separately from the application.
 
-- Added the first combined MSFS and X-Plane distribution packages.
-- Added initial tutorial profiles and Arduino/Teensy examples.
+### Changes for users moving from the portable releases
+
+- Manage aircraft profiles in a shared Documents library. Import existing aircraft folders or restore individual factory templates.
+- View live connection metrics and grouped device controls. Open the FSUIPC offsets PDF from **Browse Offsets**.
+- Restrict serial discovery to selected ports. **Find** remembers exclusions and offers an optional DTR retry. Manual and automatic connections use assigned ports.
+- Use MSFS HVars and write indexed X-Plane datarefs.
+- Configure FFair_IO per device, add joystick types directly and set up local PWM control. Lighting PWM is available on P129–P160 with compatible firmware. Local PWM requires IOCFG 6 or later.
