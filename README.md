@@ -1,62 +1,73 @@
-# FFair_Link for Windows
+# FFair_Link
 
-**[Download FFair_Link 0.8.9-beta for Windows x64](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFair_Link_Setup_0.8.9-beta.exe)** · 60.3 MB · .NET included
+Connect Arduino, Teensy, FFair_IO and FFair_Force to **Microsoft Flight Simulator** or **X-Plane 12** over USB serial or Ethernet/UDP.
 
-[Release notes](https://github.com/alioth78/FFair_Link_Dist/releases/tag/v0.8.9-beta) · [What's new](CHANGELOG.md) · [Report an issue](https://github.com/alioth78/FFair_Link_Dist/issues)
+**[Download for Windows x64](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFair_Link_Setup_0.8.9-beta.exe)** · 0.8.9-beta · 60.3 MB · Free for personal, non-commercial use
 
-FFair_Link connects cockpit hardware to Microsoft Flight Simulator and X-Plane 12. Use aircraft profiles to map switches and encoders to simulator commands, drive indicators and instruments from simulator data, and configure FFair_IO and FFair_Force devices. Arduino and Teensy projects can communicate over USB serial or Ethernet/UDP using the included FFairLink library.
+[AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip) · [What's new](CHANGELOG.md) · [FFairSystem](https://www.ffairsystem.com/link)
 
-## Install
-
-1. Download **FFair_Link_Setup_0.8.9-beta.exe**. The two **Source code** archives on GitHub contain distribution documentation. Use the EXE to install the application.
-2. Run the installer on Windows 10 or 11 x64 with your regular user account. You can add a desktop shortcut during setup.
-3. Launch **FFair_Link** from the Start menu.
-
-The default installation folder is `%LocalAppData%\Programs\FFair_Link`. If you already use FFair_Link, back up your profiles before upgrading.
+<p align="center">
+  <img src="images/ffair-link-0.8.8-beta-main-hd.png" width="720" alt="FFair_Link with the Cessna 152 profile, USB and UDP devices, and activity log">
+</p>
 
 ## Connect your first device
 
+Run the installer on Windows 10 or 11 x64, then select your simulator and aircraft profile.
+
 | Simulator | Connection | Included tutorial |
 | --- | --- | --- |
-| Microsoft Flight Simulator | Start FSUIPC7 with the simulator | Tutorial Cessna 152 |
-| X-Plane 12 | Enable access to the local X-Plane Web API | Tutorial Cessna 172 |
+| MSFS | Start FSUIPC7 with the simulator | Cessna 152 |
+| X-Plane 12 | Enable the local Web API | Cessna 172 |
 
-A clean installation starts with the MSFS tutorial selected. Automatic connections are off and COM assignments are blank.
+For USB, use **Find** or select the COM port. Connect the simulator, then switch on your device in the list.
 
-1. Select the simulator and matching aircraft profile.
-2. Select **MINIMUM01** for USB serial or **MINIMUM01_UDP** for Ethernet. Load the matching sketch below if you are building the tutorial hardware.
-3. For serial devices, assign the COM port or use **Find**. Exclude ports used by other applications. An optional DTR retry can reset boards on the selected ports.
-4. Connect the simulator and device. The tutorial switch controls the parking brake. The built-in LED follows the simulated electrical bus.
+<details>
+<summary>Try the Arduino tutorial: one switch and one LED</summary>
 
-**Connect** and **Connect devices** use the assigned COM ports. Run **Find** again if a device changes ports.
+1. In Arduino IDE, choose **Sketch > Include Library > Add .ZIP Library**. Select `arduino\FFairLink-0.9.0.zip` from the installation folder.
+2. Connect a switch between D2 and GND. Upload the matching sketch from `inos`:
 
-## Arduino and Teensy
+| Connection | Device | Sketch |
+| --- | --- | --- |
+| USB serial | MINIMUM01 | `MINIMUM01_C152_v1_0` |
+| Ethernet/UDP | MINIMUM01_UDP | `MINIMUM01_C152_v1_0_UDP` |
 
-In the Arduino IDE, choose **Sketch > Include Library > Add .ZIP Library** and select `arduino\FFairLink-0.9.0.zip` from the installation folder. The library has its own version number.
+For UDP, check the MAC address and fallback network settings before uploading. Both sketches work with either tutorial.
 
-| Connection | Sketch folder under `inos` |
-| --- | --- |
-| USB serial | `MINIMUM01_C152_v1_0` |
-| Ethernet/UDP | `MINIMUM01_C152_v1_0_UDP` |
+</details>
 
-Both sketches work with either tutorial. Connect a switch between digital pin 2 and GND. The sketch uses the internal pull-up and `LED_BUILTIN`. For UDP, check the MAC address and fallback network settings before uploading.
+## Map controls and instruments
 
-## Create device with AI
+Double-click a device to edit both directions and check live traffic. In the tutorial, **Device → Sim** sets the parking brake from a switch. **Sim → Device** lights the onboard LED when the aircraft has electrical power.
 
-Use **Create device with AI** above the device table or [download the kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip). Attach it to your assistant and ask it to read `START_HERE.md`. Describe your board, controls, simulator and aircraft. Check the wiring and mappings before uploading a sketch. Drop the resulting device JSON onto **Devices** in the matching simulator profile.
+![Device editor showing the electrical bus output, parking brake input and live traffic](images/ffair-link-0.8.8-beta-device-hd.png)
 
-## Profiles and updates
+## Build a device with AI
 
-Share a profile via **Export profile...** or right-click a device to export just that device. Double-click a `.ffairprofile` or `.ffairdevice` file or drop it on **Devices** to preview the import.
+Choose **Create device with AI** or [download the kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip). Attach the ZIP to your assistant and try this prompt:
 
-Setup lets you choose a separate profile library. The default profile folder is `Documents\FFairSystem\FFair_Link\profiles`. Back up the entire folder to include device settings and hardware configurations.
+> Read START_HERE.md. I have an Arduino Uno and a rotary encoder on pins 2 and 3. I want to adjust the altimeter in the X-Plane 12 Cessna 172. Give me the sketch, device JSON and wiring diagram.
 
-- **Moving from a portable installation** — Select the simulator, choose **Import from folder...** and select the aircraft folder containing `profile.json`. Keep the old folder until you have checked your settings.
-- **Restoring an example** — Use **Import factory profile**. Both simulators include generic FFair_IO and FFair_Force profiles. Check the pin assignments against your hardware before writing a configuration to a board.
-- **Updating** — Save your changes and close device editors. Choose **About > Check for updates**, then **Download and install**. FFair_Link verifies the download and reopens after installation. Beta users can receive beta and stable releases.
-- **Uninstalling** — Remove FFair_Link from Windows Settings > Apps. Profiles and preferences are retained.
+Check the wiring and mappings, upload the sketch, then drop the JSON onto **Devices** in the matching profile.
 
-## Verify the installer
+## Share and update
+
+- **Share:** Choose **Export profile** or right-click a device to export it separately. Drop a `.ffairprofile` or `.ffairdevice` file onto **Devices** to preview it.
+- **Update:** Back up your profiles, close device editors and select **About > Check for updates**.
+
+<details>
+<summary>Profile location and migration</summary>
+
+The default folder is `Documents\FFairSystem\FFair_Link\profiles`. Back up the entire folder, including device setups. Uninstalling the app keeps your profiles.
+
+From a portable installation, select the simulator and choose **Import from folder**. Select the aircraft folder containing `profile.json`. Keep the original until you verify the import.
+
+Use **Import factory profile** to restore tutorials or generic FFair_IO and FFair_Force profiles.
+
+</details>
+
+<details>
+<summary>Verify the 0.8.9-beta installer (SHA-256)</summary>
 
 Compare the SHA-256 shown by PowerShell with the value below.
 
@@ -68,12 +79,12 @@ Get-FileHash .\FFair_Link_Setup_0.8.9-beta.exe -Algorithm SHA256
 b6f847a11cf78b705c66e4850483d52e036e06aec70ce9408dbd8148a3f6a205
 ```
 
-## Feedback and licensing
+</details>
 
-When [reporting a beta issue](https://github.com/alioth78/FFair_Link_Dist/issues), include the application version, simulator, aircraft, profile, device, connection type, steps to reproduce and relevant log messages.
+---
+
+[Report an issue](https://github.com/alioth78/FFair_Link_Dist/issues) · [Contact FFairSystem](mailto:ffairsystem@gmail.com)
 
 FFair_Link is proprietary software licensed for personal, non-commercial use only, unless otherwise agreed in writing with the author.
 
 Commercial use, integration, redistribution, resale, paid services, training activities, public installations or professional use require prior written authorization. Third-party components remain subject to their own licenses.
-
-Contact [ffairsystem@gmail.com](mailto:ffairsystem@gmail.com).
