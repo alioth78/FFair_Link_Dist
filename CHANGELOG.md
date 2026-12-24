@@ -1,5 +1,16 @@
 # FFair_Link release notes
 
+## 0.8.9-beta · Windows x64
+
+[Windows x64 installer](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFair_Link_Setup_0.8.9-beta.exe) · [AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip)
+
+- **Create device with AI** saves an offline kit with the Arduino library, instructions, four sketches and seven device mappings for MSFS and X-Plane 12. Bring your own assistant. No user profiles are included.
+- Export selected devices or a complete profile, including optional FFair_IO and FFair_Force setups. Import by double-click or drag and drop. Review before confirming.
+- Choose separate application and profile locations during installation.
+- Save the full activity log as text or clear it from the right-click menu.
+
+No device firmware update is required. From 0.8.8-beta, close editors and use **About > Check for updates**. Back up profiles before upgrading.
+
 ## 0.8.8-beta · Windows x64
 
 [Download the installer](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.8-beta/FFair_Link_Setup_0.8.8-beta.exe) · [Installation and profile migration](README.md)
