@@ -4,6 +4,11 @@ Connect Arduino, Teensy, FFair_IO and FFair_Force to **Microsoft Flight Simulato
 
 **[Download for Windows x64](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFair_Link_Setup_0.8.9-beta.exe)** · 0.8.9-beta · 60.3 MB · Free for personal, non-commercial use
 
+> [!NOTE]
+> **Windows installation notice**
+>
+> FFair_Link is not digitally signed yet, so Windows SmartScreen may show a warning. Select **More info → Run anyway** only if you trust the source and downloaded the installer from the official FFairSystem website or GitHub repository.
+
 [AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip) · [What's new](CHANGELOG.md) · [FFairSystem](https://www.ffairsystem.com/link)
 
 <p align="center">
