@@ -1,5 +1,16 @@
 # FFair_Link release notes
 
+## 0.9.0-beta · Windows x64
+
+[Windows x64 installer](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.9.0-beta/FFair_Link_Setup_0.9.0-beta.exe) · [AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.9.0-beta/FFairLink_AI_Kit.zip)
+
+- **Preview** reads the connected simulator and shows the calculated value without sending it to the device.
+- **Test** uses a value you enter for the selected mapping. Test an output without the simulator, or an input without the physical device.
+- **Send** now transmits manual messages. Separate messages with a semicolon, for example `VOLTS=1;ALPHA=0.15;IAS=65`.
+- Import checks simulator compatibility, including legacy device JSON and nested rules. The compact item editor gives expressions more room.
+
+No firmware update is required. Back up your profiles, close device editors and use **About > Check for updates**.
+
 ## 0.8.9-beta · Windows x64
 
 [Windows x64 installer](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFair_Link_Setup_0.8.9-beta.exe) · [AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip)

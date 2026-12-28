@@ -2,14 +2,14 @@
 
 Connect Arduino, Teensy, FFair_IO and FFair_Force to **Microsoft Flight Simulator** or **X-Plane 12** over USB serial or Ethernet/UDP.
 
-**[Download for Windows x64](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFair_Link_Setup_0.8.9-beta.exe)** · 0.8.9-beta · 60.3 MB · Free for personal, non-commercial use
+**[Download for Windows x64](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.9.0-beta/FFair_Link_Setup_0.9.0-beta.exe)** · 0.9.0-beta · 60.3 MB · Free for personal, non-commercial use
 
 > [!NOTE]
 > **Windows installation notice**
 >
 > FFair_Link is not digitally signed yet, so Windows SmartScreen may show a warning. Select **More info → Run anyway** only if you trust the source and downloaded the installer from the official FFairSystem website or GitHub repository.
 
-[AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip) · [What's new](CHANGELOG.md) · [FFairSystem](https://www.ffairsystem.com/link)
+[AI device kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.9.0-beta/FFairLink_AI_Kit.zip) · [What's new](CHANGELOG.md) · [FFairSystem](https://www.ffairsystem.com/link)
 
 <p align="center">
   <img src="images/ffair-link-0.8.8-beta-main-hd.png" width="720" alt="FFair_Link with the Cessna 152 profile, USB and UDP devices, and activity log">
@@ -49,7 +49,7 @@ Double-click a device to edit both directions and check live traffic. In the tut
 
 ## Build a device with AI
 
-Choose **Create device with AI** or [download the kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.8.9-beta/FFairLink_AI_Kit.zip). Attach the ZIP to your assistant and try this prompt:
+Choose **Create device with AI** or [download the kit](https://github.com/alioth78/FFair_Link_Dist/releases/download/v0.9.0-beta/FFairLink_AI_Kit.zip). Attach the ZIP to your assistant and try this prompt:
 
 > Read START_HERE.md. I have an Arduino Uno and a rotary encoder on pins 2 and 3. I want to adjust the altimeter in the X-Plane 12 Cessna 172. Give me the sketch, device JSON and wiring diagram.
 
@@ -72,16 +72,16 @@ Use **Import factory profile** to restore tutorials or generic FFair_IO and FFai
 </details>
 
 <details>
-<summary>Verify the 0.8.9-beta installer (SHA-256)</summary>
+<summary>Verify the 0.9.0-beta installer (SHA-256)</summary>
 
 Compare the SHA-256 shown by PowerShell with the value below.
 
 ```powershell
-Get-FileHash .\FFair_Link_Setup_0.8.9-beta.exe -Algorithm SHA256
+Get-FileHash .\FFair_Link_Setup_0.9.0-beta.exe -Algorithm SHA256
 ```
 
 ```text
-b6f847a11cf78b705c66e4850483d52e036e06aec70ce9408dbd8148a3f6a205
+c4928e84086a8130f6218c1bcb95d96400841c5b61ceb8554dbcba967f9b56e5
 ```
 
 </details>
